@@ -70,15 +70,22 @@ Rebuild Cards), and watching Provincetown for its bounce back to the load-in.
 4. Huron's promotion.
 
 **Older, carried:**
-5. Security: the sign-in lock. Per Walt's 2026-11-23 roll call, no seat holds it now; the record is Ascend's 11-16 sign-in plan memo in `ascend/_desk/`.
+5. Security: the sign-in lock. Per Walt's 2026-11-23 roll call, no seat holds it now; the record is Ascend's 11-16
+   sign-in plan memo in `ascend/_desk/`.
+   **⛔ Public writes to FlatFile, confirmed from the code by Walt on 2026-11-23 (no POST was made):** the suite's
+   `/codedesk/` opened WITHOUT `?mode=embed` can write to FlatFile and Drive. There are 3 write calls in
+   `qr_sync_pipeline.js`, gated only by the embed flag (`:10`, `:1047`); `index.html:435–438` publishes the API
+   base and the folder id; there's no sign-in. It's not new: the same at `b3bf35d` (deployed 11-14). Fix A from
+   the 11-16 memo ("sync only on ascend.jacobhenderson.studio") no longer helps, because the suite IS that host.
+   The backend is ANYONE_ANONYMOUS, so curl can write without CodeDesk. **The real fix is B:** a server-checked
+   credential on every FlatFile write, done with the sign-in lock (hazard #4). Walt has put it to Jacob.
+   The site's embed is unaffected: it is always `?mode=embed`.
 6. CodeDesk: **closed 2026-11-23.** Walt's Brief 1 is committed (portal `b2a3b7d1`, `89087ed5`), and the suite is
    deployed (Production `7cedafa8`). The site's frame is `ascend.jacobhenderson.studio/codedesk/?mode=embed`
    (`93f227b`, checked live). The standalone `codedesk` repo is archived and its Pages are off (github.io → 404).
    To undo: unarchive, then re-enable Pages from `main` at `/`. The local `codedesk/` still holds Guilloche's
    held edits for Brief 2, and its pin is still `af449bc`.
-   **Open, for security (item 5):** Walt's memo `ascend/_desk/2026-11-16-memo-walt-codedesk-public-writes.md`
-   found that CodeDesk opened WITHOUT `?mode=embed` can write to FlatFile and Drive. github.io is gone now,
-   but the suite's `/codedesk/` serves the same code. Untested; it's Walt's to confirm.
+   The public write path it leaves open is under item 5.
 7. Ascend clean-up rulings Jacob still owes.
 8. Burin's bugs, and committing his report.
 9. Gaffer's ShowCase queue.
