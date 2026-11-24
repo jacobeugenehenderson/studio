@@ -71,30 +71,14 @@ Rebuild Cards), and watching Provincetown for its bounce back to the load-in.
 
 **Older, carried:**
 5. Security: the sign-in lock. Per Walt's 2026-11-23 roll call, no seat holds it now; the record is Ascend's 11-16 sign-in plan memo in `ascend/_desk/`.
-6. CodeDesk: disconnecting the site's copy from the live system. This is Walt's Brief 1
-   (`ascend/_desk/2026-11-17-brief-codedesk-af449bc.md`).
-   - **Part 1 is closed (2026-11-23):** the suite's copy is committed as `ascend/portal` `b2a3b7d1`, local and
-     not pushed. Quoin's report and Walt's review are committed as `ascend` `f2f5c30`.
-   - **Part 2 (the host guard) is open.** It needs a new agent; the baton is
-     `ascend/_desk/2026-11-17-batons-codedesk-af449bc.md`. Brief 2 is not written yet.
-   - **Two steps touch this site. Jacob said yes to both on 2026-11-23** ("yes and yes"):
-     (a) repointing the CodeDesk frame from github.io to the suite's `/codedesk/`; (b) archiving the standalone
-     `codedesk` repo and turning off its Pages, which changes what the embed serves today.
-     **They run in this order, each only when the step before it has landed:**
-     1. Part 2 is reviewed and committed.
-     2. The suite is deployed. That's `deploy-dist.sh`, on its own yes from Jacob; the yes above doesn't cover it.
-     3. `ascend.jacobhenderson.studio/codedesk/?mode=embed` is checked live: 200s, no console errors, and the
-        brief's decode table (the corrected one, as of `ascend` `f2f5c30`: blank in embed mode → the résumé PDF;
-        `love.html` is normal mode only). An 82-character URL+UTM code reads at a 1600 px raster but not at
-        1000 px, and live github.io does the same. That's the design's scan margin, so it isn't a step-3 failure.
-     4. Colophon does (a): stamp, publish, and check the live frame.
-     5. Colophon does (b), only once (a) is verified live. Archiving the GitHub repo leaves the local `codedesk/`
-        (Guilloche's held edits) alone and doesn't block Brief 2.
-     Embed mode keeps CodeDesk off FileRoom (`CODEDESK_EMBED_MODE` guards in `qr_sync_pipeline.js`). The suite's
-     copy is the same `af449bc` the site serves now, so repointing adds no connection; re-check this if Part 2 or
-     Brief 2 changes those guards.
-   - Leave `codedesk/`'s uncommitted files alone (`qr_render_engine.js`, `qr_sync_pipeline.js`,
-     `scan-readout.js`): they're Guilloche's held edits.
+6. CodeDesk: **closed 2026-11-23.** Walt's Brief 1 is committed (portal `b2a3b7d1`, `89087ed5`), and the suite is
+   deployed (Production `7cedafa8`). The site's frame is `ascend.jacobhenderson.studio/codedesk/?mode=embed`
+   (`93f227b`, checked live). The standalone `codedesk` repo is archived and its Pages are off (github.io → 404).
+   To undo: unarchive, then re-enable Pages from `main` at `/`. The local `codedesk/` still holds Guilloche's
+   held edits for Brief 2, and its pin is still `af449bc`.
+   **Open, for security (item 5):** Walt's memo `ascend/_desk/2026-11-16-memo-walt-codedesk-public-writes.md`
+   found that CodeDesk opened WITHOUT `?mode=embed` can write to FlatFile and Drive. github.io is gone now,
+   but the suite's `/codedesk/` serves the same code. Untested; it's Walt's to confirm.
 7. Ascend clean-up rulings Jacob still owes.
 8. Burin's bugs, and committing his report.
 9. Gaffer's ShowCase queue.
