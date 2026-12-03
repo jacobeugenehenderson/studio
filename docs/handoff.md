@@ -53,8 +53,8 @@ getting it wrong cost a rebuild.
 - **To update it:** copy the changed files in, re-stamp the `?v=` links in its `index.html` (it has its
   own stamp; `tools/stamp.py` covers only this site's root), commit in the portal, run `deploy-dist.sh`,
   then read the live files back. Each step needs Jacob's yes.
-- **Before purchases go into `BOUGHT`:** the page's Order column would show order references to anyone
-  with the link. Raised with Jacob; undecided.
+- **The Order column stays.** It shows each purchase's `ref` to anyone with the link, and Jacob doesn't
+  mind (2026-12-02). Not an open item.
 - Security item 5 below is now a known, accepted gap (see its note).
 
 ## ⭐ Now: 2026-11-23, open items for the next session
