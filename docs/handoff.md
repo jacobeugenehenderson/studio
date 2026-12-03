@@ -96,6 +96,11 @@ Rebuild Cards), and watching Provincetown for its bounce back to the load-in.
    **Left open on purpose (Jacob, 2026-12-02):** Nordson isn't using the portal, and there is no live
    work behind it, so there's nothing to protect yet. It's a known, accepted gap, not an oversight: revisit it before
    real work goes through FlatFile.
+   **The access model (Walt, 2026-12-02):** `ascend/_desk/2026-12-02-memo-walt-access-model.md` amends the 11-16
+   plan. Only studio and each job's collaborators get in, and nothing shows before sign-in. It found the library's
+   catalog and previews are public static files. Colophon asked Walt to name two exceptions it missed: the portfolio's
+   CodeDesk frame (`/codedesk/?mode=embed`, which is the suite, not the standalone) and `/nordson-models/` (no sign-in, on
+   Jacob's ruling). Security still waits for Jacob to call it.
 6. CodeDesk: **closed 2026-11-23.** Walt's Brief 1 is committed (portal `b2a3b7d1`, `89087ed5`), and the suite is
    deployed (Production `7cedafa8`). The site's frame is `ascend.jacobhenderson.studio/codedesk/?mode=embed`
    (`93f227b`, checked live). The standalone `codedesk` repo is archived and its Pages are off (github.io → 404).
