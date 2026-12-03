@@ -5,17 +5,15 @@ Static HTML/CSS/JS, no framework, no bundler — but `tools/stamp.py` must run
 before any push touching `css/` or `js/`. See README §7.
 
 ```
-repo     ~/Desktop/dev.nosync/jacobhenderson-studio   (branch: rebuild)
-         10 Aug 2026: the rebuild IS public. origin/main and origin/rebuild
-         are the same commit, and jacobhenderson.studio serves it.
-         The warning that stood here — "19 commits ahead, nothing public" —
-         was true on 1 Aug and false by the 2nd; it survived a week because
-         nobody re-ran its own check. Local `main` still sits behind at
-         9eae70c; it is a strict ancestor and has simply never been fetched,
-         which is bookkeeping, not a deploy problem.
-         Check: curl the domain for `iframe src=` — 4 today, 0 would mean
-         the rebuild has not landed.
-serve    python3 -m http.server 8787 --bind 127.0.0.1
+repo     ~/Desktop/dev.nosync/jacobhenderson-studio   (branch: ascend-hero)
+         Work happens on `ascend-hero`; `main` (what GitHub Pages serves)
+         and `rebuild` are fast-forwarded to it to publish. The three are
+         the same commit whenever the site is current — check with
+         `git log -1 origin/main origin/ascend-hero` rather than trusting
+         this line.
+         Check the page landed: curl the domain for `iframe data-src=` —
+         4 today (CodeDesk, The Ward, Picture Wrap, Scale Machine).
+serve    python3 tools/serve.py        # no-store; never `python3 -m http.server`
 ```
 
 Everything the site needs now lives on internal disk:
@@ -23,13 +21,16 @@ Everything the site needs now lives on internal disk:
 ```
 ~/Desktop/dev.nosync/
   jacobhenderson-studio/   the site
-  codedesk/                Codedesk, extracted from ascend-portal with its
-                           304 commits. Standalone: the portal's two
-                           stylesheets are vendored, so nothing reaches for
-                           /ascend-portal/ any more. 2.9 MB.
-  ascend-portal-codedesk/  the old sparse clone it came out of. Superseded —
-                           keep only until Codedesk is deployed from its new
-                           home, then delete.
+  ascend/portal/           the Ascend suite, deployed to
+                           ascend.jacobhenderson.studio by its own
+                           deploy-dist.sh (Cloudflare Pages, not GitHub).
+                           The site frames CodeDesk from it.
+  codedesk/                the old standalone CodeDesk. Its GitHub repo is
+                           archived and its Pages are off (2026-11-23); the
+                           folder still holds Guilloche's held edits for
+                           Brief 2, pinned at af449bc.
+  ascend-portal-codedesk/  the sparse clone CodeDesk first came out of.
+                           Superseded; deleting it is Jacob's call.
   picture-wrap/            whole product
   okQRal/                  whole product
 ~/Desktop/lafayette-square.nosync/    The Ward — 184 GB, do not copy
@@ -42,6 +43,19 @@ Everything the site needs now lives on internal disk:
 table of which component is right for which job, every bug already fallen into
 with why each survived testing, and an audit script. Most of it exists because
 getting it wrong cost a rebuild.
+
+## ⭐ Now: 2026-12-02, the Nordson shopping list
+
+- **Nordson's 3D-model shopping list** is live at `ascend.jacobhenderson.studio/nordson-models/`. It's a
+  long-lived wish list and purchase archive (Jacob). It has no sign-in, is linked from nowhere, and is
+  `noindex`. It ships from the portal (`ascend/portal/nordson-models/`, listed in `ship.list`), not from
+  this repo. Its source is `~/Desktop/3d-model-sourcing/`, kept by send-d4.
+- **To update it:** copy the changed files in, re-stamp the `?v=` links in its `index.html` (it has its
+  own stamp; `tools/stamp.py` covers only this site's root), commit in the portal, run `deploy-dist.sh`,
+  then read the live files back. Each step needs Jacob's yes.
+- **Before purchases go into `BOUGHT`:** the page's Order column would show order references to anyone
+  with the link. Raised with Jacob; undecided.
+- Security item 5 below is now a known, accepted gap (see its note).
 
 ## ⭐ Now: 2026-11-23, open items for the next session
 
@@ -80,6 +94,9 @@ Rebuild Cards), and watching Provincetown for its bounce back to the load-in.
    The backend is ANYONE_ANONYMOUS, so curl can write without CodeDesk. **The real fix is B:** a server-checked
    credential on every FlatFile write, done with the sign-in lock (hazard #4). Walt has put it to Jacob.
    The site's embed is unaffected: it is always `?mode=embed`.
+   **Left open on purpose (Jacob, 2026-12-02):** Nordson isn't using the portal, and there is no live
+   work behind it, so there's nothing to protect yet. It's a known, accepted gap, not an oversight: revisit it before
+   real work goes through FlatFile.
 6. CodeDesk: **closed 2026-11-23.** Walt's Brief 1 is committed (portal `b2a3b7d1`, `89087ed5`), and the suite is
    deployed (Production `7cedafa8`). The site's frame is `ascend.jacobhenderson.studio/codedesk/?mode=embed`
    (`93f227b`, checked live). The standalone `codedesk` repo is archived and its Pages are off (github.io → 404).

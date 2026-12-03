@@ -7,8 +7,9 @@ and script links. See §7. Skipping it ships new markup against an old
 stylesheet, which has already happened once.
 
 Deployed from `main` to GitHub Pages (legacy source, branch + root), custom
-domain in `CNAME`. Work happens on `rebuild`; `main` is fast-forwarded from it
-to publish, so the two are the same commit whenever the site is current.
+domain in `CNAME`. Work happens on `ascend-hero` (formerly `rebuild`); `main` and
+`rebuild` are fast-forwarded to it to publish, so all three are the same commit
+whenever the site is current.
 
 **The rebuild went live 1 Aug 2026.** Every placeholder is now gone — the last
 was Nordson's filmstrip, removed with the piece's rebuild on 31 Aug. The site
@@ -34,9 +35,11 @@ support it should be cut rather than kept.
 > and a runtime become a place you can walk around in.
 
 The same structure recurs across fifteen years and four industries: separate
-tools, each publishing one canonical artifact, composed by a runtime. Ten
-pieces demonstrate it at different scales — **eight numbered, two in Curios**.
-▶ `grep -c '<article class="piece' index.html`.
+tools, each publishing one canonical artifact, composed by a runtime. Seven
+parts demonstrate it at different scales: **the Ascend hero, four pieces, and two
+in Curios**.
+▶ `grep -c '<article class="piece' index.html` gives 6 (the four plus the two
+Curios); the hero is `section#ascend`.
 
 **Title:** *Creative Operations* leads as the practice, *Creative Director*
 carries the level. People recognise the second but it reads light, and the point
@@ -89,7 +92,7 @@ These are enforced by nothing but attention. An audit script for them is in §7.
    there. Never a plausible-looking fake. There are none on the page today.
 8. **Above the artifact: a title and a one-sentence claim. Nothing else.** Then
    the thing itself, then the visit link where there is one, then everything
-   else below. All ten pieces obey this. Prose above the artifact delays the
+   else below. Every piece obeys this. Prose above the artifact delays the
    only thing that proves the claim.
 9. **A figure note carries a link or it does not exist.** `.figure-note` does one
    job — *where this lives* — and three qualify: the Ward to Lafayette Square,
@@ -231,8 +234,8 @@ to load, which beats silently showing a stale deploy.
 A framed document's `IntersectionObserver` measures against its **own** viewport,
 and cross-origin it can see nothing of ours — so The Ward cannot tell that it is
 two screens below whatever is being read. It renders at full rate the whole time
-regardless, and on a page of ten pieces with four live embeds that is most of the
-visit.
+regardless, and on a page with four live embeds (CodeDesk, The Ward, Picture Wrap,
+Scale Machine) that is most of the visit.
 
 So this page watches and reports, and the product decides:
 

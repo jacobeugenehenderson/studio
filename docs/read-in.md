@@ -140,7 +140,7 @@ the live site may be serving an old stylesheet against new markup.
 ## 6 · Look at it (2 min)
 
 ```bash
-python3 -m http.server 8787 --bind 127.0.0.1
+python3 tools/serve.py        # no-store; never python3 -m http.server (README §6)
 ```
 
 Open <http://127.0.0.1:8787>, hard-reload to see the masthead register, drag a

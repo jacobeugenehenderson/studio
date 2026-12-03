@@ -34,8 +34,8 @@ with a cached stylesheet, and a generator that draws the share card from the sam
 tokens the page uses.
 
 **The live pieces are the products themselves**, framed from their own public
-addresses — not screenshots, and not copies hosted here. Four of the ten run
-that way. The Ward goes furthest: its slab and its player are separate payloads
+addresses — not screenshots, and not copies hosted here. Four run that way:
+CodeDesk, The Ward, Picture Wrap and Scale Machine. The Ward goes furthest: its slab and its player are separate payloads
 by contract, so the page mounts them separately and lets you switch between
 them, which is the site's whole argument demonstrated by the one piece that can
 prove it rather than illustrate it.
@@ -81,7 +81,8 @@ outside this repo, at
 
 The site argues one thing: **compositing** — sources captured separately, under
 conditions that never coincided, made into one thing that reads as though it
-always was. Ten pieces demonstrate it at different scales.
+always was. Seven parts demonstrate it at different scales: the Ascend hero,
+four pieces, and two Curios.
 
 Much of what is written down exists because it was got wrong first. A wipe was
 built three times before it was understood that centre-composed and
