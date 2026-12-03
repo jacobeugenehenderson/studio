@@ -101,6 +101,11 @@ Rebuild Cards), and watching Provincetown for its bounce back to the load-in.
    catalog and previews are public static files. Its § 4 names the only public exceptions (`1cdbd06`): the portfolio's
    CodeDesk frame (`/codedesk/?mode=embed`, which is the suite, not the standalone) and `/nordson-models/` (no sign-in, on
    Jacob's ruling). Any further public path needs its own ruling, added to that list. Security still waits for Jacob.
+   **Coming to this repo, later:** Walt's `2026-12-02-memo-walt-codedesk-engine-shape.md` gives CodeDesk a separate
+   embed entry, `/codedesk/embed/`, with no save code in it. When that ships, the portfolio's frame moves to it. The
+   edit is `index.html:488–491` (`data-src`, `data-src-local`, the `noscript`), and the access memo's § 4 path changes
+   with it. It's routed to Colophon and needs Jacob's yes. `/codedesk/?mode=embed` keeps working as an alias until then,
+   so the two needn't land together. Nothing to do until Walt's brief 1 is live.
 6. CodeDesk: **closed 2026-11-23.** Walt's Brief 1 is committed (portal `b2a3b7d1`, `89087ed5`), and the suite is
    deployed (Production `7cedafa8`). The site's frame is `ascend.jacobhenderson.studio/codedesk/?mode=embed`
    (`93f227b`, checked live). The standalone `codedesk` repo is archived and its Pages are off (github.io → 404).
