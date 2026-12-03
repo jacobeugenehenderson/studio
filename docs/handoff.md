@@ -30,8 +30,6 @@ Everything the site needs now lives on internal disk:
                            archived and its Pages are off (2026-11-23); the
                            folder still holds Guilloche's held edits for
                            Brief 2, pinned at af449bc.
-  ascend-portal-codedesk/  the sparse clone CodeDesk first came out of.
-                           Superseded; deleting it is Jacob's call.
   picture-wrap/            whole product
   okQRal/                  whole product
 ~/Desktop/lafayette-square.nosync/    The Ward — 184 GB, do not copy
@@ -535,10 +533,11 @@ deleted and `styles/theme.css` modified, all unstaged. Codedesk still references
   extraction: three `--shape-corner-*` tokens referenced but never declared, so
   every control rendered square; and a fixed control height that clipped the
   bottom of its own text. See Codedesk's README — the token one generalises.
-- `~/Desktop/dev.nosync/ascend-portal-codedesk`, the old sparse clone, is
-  superseded and can be deleted whenever.
-- The portal's own copy of Codedesk is still live and now stale. **That is fine
-  and deliberate** — ascend is a separate concern and nothing here points at it.
+- `~/Desktop/dev.nosync/ascend-portal-codedesk`, the old sparse clone, was moved
+  to the Trash on 2026-12-02 (Jacob). Its only uncommitted work was an early
+  `embed-height.js` that the portal has since replaced.
+- *Since superseded:* the portal's CodeDesk is now the one the site frames
+  (`93f227b`); the standalone repo is archived. See the 2026-11-23 section.
 
 ## Parked, with notes already written
 
