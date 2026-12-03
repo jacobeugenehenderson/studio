@@ -7,9 +7,9 @@ and script links. See §7. Skipping it ships new markup against an old
 stylesheet, which has already happened once.
 
 Deployed from `main` to GitHub Pages (legacy source, branch + root), custom
-domain in `CNAME`. Work happens on `ascend-hero` (formerly `rebuild`); `main` and
-`rebuild` are fast-forwarded to it to publish, so all three are the same commit
-whenever the site is current.
+domain in `CNAME`. Work happens on `ascend-hero`; `main` is fast-forwarded to it to publish, so
+the two are the same commit whenever the site is current. (The old working
+branch, `rebuild`, was deleted 2026-12-02; everything on it is in `main`.)
 
 **The rebuild went live 1 Aug 2026.** Every placeholder is now gone — the last
 was Nordson's filmstrip, removed with the piece's rebuild on 31 Aug. The site

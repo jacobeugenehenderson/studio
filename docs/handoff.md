@@ -7,8 +7,8 @@ before any push touching `css/` or `js/`. See README §7.
 ```
 repo     ~/Desktop/dev.nosync/jacobhenderson-studio   (branch: ascend-hero)
          Work happens on `ascend-hero`; `main` (what GitHub Pages serves)
-         and `rebuild` are fast-forwarded to it to publish. The three are
-         the same commit whenever the site is current — check with
+         is fast-forwarded to it to publish. The two are the same
+         commit whenever the site is current — check with
          `git log -1 origin/main origin/ascend-hero` rather than trusting
          this line.
          Check the page landed: curl the domain for `iframe data-src=` —
@@ -113,7 +113,7 @@ Colophon recommended starting with 5 (security).
 
 ## ⭐ Now: 2026-11-15, the Ascend redesign
 
-**The Ascend redesign is LIVE (published 2026-11-16, `5edc764`; `main`, `rebuild` and `ascend-hero` are the same commit).** Station 02's drawing views still await ShowCase's edge-on outline fix, and The Ward's layer switch is live on all three towns (2026-11-17, see above).
+**The Ascend redesign is LIVE (published 2026-11-16, `5edc764`; `main`, `rebuild` and `ascend-hero` were the same commit then; `rebuild` was deleted 2026-12-02).** Station 02's drawing views still await ShowCase's edge-on outline fix, and The Ward's layer switch is live on all three towns (2026-11-17, see above).
 README §8 describes it. The working record is `docs/ascend-showcase-plan.md`. Read both before
 touching the hero.
 
