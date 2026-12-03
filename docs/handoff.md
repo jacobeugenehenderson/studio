@@ -9,7 +9,8 @@ repo     ~/Desktop/dev.nosync/jacobhenderson-studio   (branch: ascend-hero)
          Work happens on `ascend-hero`; `main` (what GitHub Pages serves)
          is fast-forwarded to it to publish. The two are the same
          commit whenever the site is current — check with
-         `git log -1 origin/main origin/ascend-hero` rather than trusting
+         `git rev-parse origin/main origin/ascend-hero` (two
+         equal hashes) rather than trusting
          this line.
          Check the page landed: curl the domain for `iframe data-src=` —
          4 today (CodeDesk, The Ward, Picture Wrap, Scale Machine).
